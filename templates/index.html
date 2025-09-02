@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My First Website ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --ink:#0f172a; --muted:#475569; --line:#e2e8f0;
+      --bg:#0b1020; --brand:#7c3aed; --brand2:#06b6d4; --brand3:#22c55e;
+      --glass:rgba(255,255,255,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:#fff; background: radial-gradient(1200px 600px at 10% 10%, #141a33 0%, #0b1020 45%, #070a16 100%);
+      overflow-x:hidden;
+    }
+
+    /* Animated background gradient sweep */
+    .bg-sweep{
+      position:fixed; inset:-20vmax;
+      background: conic-gradient(from 180deg at 50% 50%, var(--brand) 0deg, var(--brand2) 120deg, var(--brand3) 240deg, var(--brand) 360deg);
+      filter: blur(120px) saturate(120%);
+      opacity:.18; animation: spin 36s linear infinite;
+      z-index:-2;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Floating shapes */
+    .floaters span{
+      position:absolute; width:14px; height:14px; border-radius:50%;
+      background:linear-gradient(145deg, #ffffff66, #ffffff10); box-shadow:0 0 16px #ffffff22 inset;
+      animation: float 16s ease-in-out infinite;
+    }
+    .floaters span:nth-child(1){ left:6%;  top:72%; animation-duration:17s; transform:scale(1.1); }
+    .floaters span:nth-child(2){ left:88%; top:18%; animation-duration:14s; transform:scale(.9); }
+    .floaters span:nth-child(3){ left:24%; top:14%; animation-duration:18s; }
+    .floaters span:nth-child(4){ left:70%; top:66%; animation-duration:15s; transform:scale(1.3); }
+    .floaters span:nth-child(5){ left:48%; top:32%; animation-duration:19s; }
+    @keyframes float {
+      0%,100% { transform: translateY(0) scale(var(--s,1)); }
+      50% { transform: translateY(-24px) scale(var(--s,1)); }
+    }
+
+    .wrap{max-width:960px; margin:0 auto; padding:24px}
+    .hero{
+      min-height:100dvh; display:grid; place-items:center;
+      text-align:center; position:relative;
+    }
+    .panel{
+      backdrop-filter:saturate(140%) blur(6px);
+      background:var(--glass);
+      border:1px solid #ffffff22; border-radius:24px;
+      padding:28px 22px; box-shadow:0 10px 40px #00000055;
+      max-width:760px; margin:0 auto;
+    }
+
+    /* Typewriter headline */
+    .title{
+      font-size: clamp(28px, 6vw, 56px);
+      font-weight:800; letter-spacing: .2px; line-height:1.08;
+      background: linear-gradient(90deg, #fff 0%, #dbeafe 30%, #fff 60%);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      white-space:nowrap; overflow:hidden; border-right: .12em solid #ffffffaa;
+      width: 0; /* animated to full content */
+      animation: typing 3.2s steps(26, end) 0.3s forwards, caret 0.9s step-end infinite;
+    }
+    /* Adjust steps(#) to roughly match the characters in the headline text */
+    @keyframes typing { to { width: 20ch; } }
+    @keyframes caret { 50% { border-color: transparent; } }
+
+    .subtitle{
+      margin: 12px auto 18px; color:#cbd5e1; font-size: clamp(14px, 2.1vw, 18px);
+      max-width: 56ch;
+    }
+
+    /* Buttons */
+    .actions{ display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:18px }
+    .btn{
+      --ring: #a78bfa55;
+      display:inline-flex; align-items:center; gap:10px; text-decoration:none;
+      padding:12px 16px; border-radius:14px; font-weight:700; letter-spacing:.2px;
+      border:1px solid #ffffff22; background:linear-gradient(180deg,#ffffff15,#ffffff08);
+      color:#fff; box-shadow:0 6px 22px rgba(0,0,0,.35);
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    .btn:hover{ transform: translateY(-2px); box-shadow:0 10px 28px rgba(0,0,0,.45); }
+    .btn.primary{ background: linear-gradient(180deg, #7c3aed, #5b21b6); border-color:#7c3aed; }
+    .btn.secondary{ background: linear-gradient(180deg, #06b6d4, #0e7490); border-color:#06b6d4; }
+    .btn.ghost{ background:transparent; border-color:#ffffff33; }
+
+    /* Info chips */
+    .chips{ display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:18px }
+    .chip{
+      font-size:12px; font-weight:600; color:#e2e8f0;
+      border:1px dashed #ffffff33; padding:6px 10px; border-radius:999px;
+      background: #ffffff0d;
+    }
+
+    footer{ text-align:center; margin:20px auto 10px; color:#9aa7bd; font-size:12px }
+    code{padding:2px 6px; border-radius:6px; background:#111827; border:1px solid #ffffff1a; color:#e5e7eb}
+  </style>
+</head>
+<body>
+  <div class="bg-sweep"></div>
+  <div class="floaters" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <main class="wrap hero">
+    <section class="panel">
+      <h1 class="title">My First Website ✨</h1>
+      <p class="subtitle">
+        Welcome! This is a simple Flask app deployed on Render—now with a playful animated intro.
+        Tweak the text, colors, and buttons to make it yours.
+      </p>
+
+      <div class="actions">
+        <a class="btn primary" href="/api/ping">Try the JSON API →</a>
+        <a class="btn secondary" href="/health">Health Check</a>
+        <a class="btn ghost" href="https://flask.palletsprojects.com/" target="_blank" rel="noreferrer">Learn Flask</a>
+      </div>
+
+      <!-- Optional: show a couple of dynamic bits from your server -->
+      <div class="chips">
+        <div class="chip">Python {{ info.python_version }}</div>
+        <div class="chip">Server time: {{ info.server_time }}</div>
+        <div class="chip">Instance: {{ info.render_instance }}</div>
+      </div>
+    </section>
+
+    <footer>
+      Edit <code>templates/index.html</code> and redeploy. Have fun!
+    </footer>
+  </main>
+
+  <!-- (No JS needed. Pure CSS animations.) -->
+</body>
+</html>
